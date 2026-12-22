@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Finance Tracker architecture</title>
+  <desc id="desc">Layered architecture: API controllers call application services, which use domain models and repository interfaces implemented in Infrastructure with in-memory and SQL options.</desc>
+  <rect width="1200" height="720" fill="#F8FAFC"/>
+  <text x="600" y="56" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#0B1F3A">Layered architecture</text>
+  <text x="600" y="88" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#64748B">Dependencies point inwards — the domain knows nothing about HTTP or databases</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <!-- Client -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="440" y="118" width="320" height="58" rx="14" fill="#0B1F3A"/>
+    <text x="600" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">Client</text>
+    <text x="600" y="166" text-anchor="middle" font-size="13" fill="#B9CFEA">browser, mobile app, curl, Postman</text>
+  </g>
+  <line x1="600" y1="176" x2="600" y2="206" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="614" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748B">HTTPS / JSON</text>
+
+  <!-- API layer -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="180" y="212" width="840" height="92" rx="16" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="2"/>
+    <rect x="180" y="212" width="840" height="92" rx="16" fill="none"/>
+    <rect x="180" y="212" width="10" height="92" fill="#2F7CF6"/>
+    <text x="220" y="246" font-size="19" font-weight="700" fill="#0B1F3A">FinanceTracker.Api</text>
+    <text x="220" y="274" font-size="14" fill="#64748B">Controllers · DTOs · error handling · dependency injection (Program.cs)</text>
+    <text x="980" y="246" text-anchor="end" font-size="13" font-weight="600" fill="#2F7CF6">ASP.NET Core</text>
+  </g>
+  <line x1="600" y1="304" x2="600" y2="334" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Application layer -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="180" y="340" width="840" height="92" rx="16" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="2"/>
+    <rect x="180" y="340" width="10" height="92" fill="#22C58B"/>
+    <text x="220" y="374" font-size="19" font-weight="700" fill="#0B1F3A">FinanceTracker.Application</text>
+    <text x="220" y="402" font-size="14" fill="#64748B">Services · validation · budget alerts · monthly reports · CSV export · repository interfaces</text>
+    <text x="980" y="374" text-anchor="end" font-size="13" font-weight="600" fill="#059669">Use cases</text>
+  </g>
+  <line x1="420" y1="432" x2="420" y2="462" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="780" y1="432" x2="780" y2="462" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Domain + Infrastructure -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="180" y="468" width="400" height="104" rx="16" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="2"/>
+    <rect x="180" y="468" width="10" height="104" fill="#7C3AED"/>
+    <text x="220" y="502" font-size="18" font-weight="700" fill="#0B1F3A">FinanceTracker.Domain</text>
+    <text x="220" y="530" font-size="14" fill="#64748B">Account · Transaction · Budget</text>
+    <text x="220" y="552" font-size="14" fill="#64748B">SavingsGoal · RecurringTransaction</text>
+
+    <rect x="620" y="468" width="400" height="104" rx="16" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2"/>
+    <rect x="620" y="468" width="10" height="104" fill="#D97706"/>
+    <text x="660" y="502" font-size="18" font-weight="700" fill="#0B1F3A">FinanceTracker.Infrastructure</text>
+    <text x="660" y="530" font-size="14" fill="#64748B">In-memory repositories (default)</text>
+    <text x="660" y="552" font-size="14" fill="#64748B">SQL repositories · fictional seed data</text>
+  </g>
+  <line x1="820" y1="572" x2="820" y2="602" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Database -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="620" y="608" width="400" height="64" rx="16" fill="#0B1F3A"/>
+    <text x="820" y="636" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">PostgreSQL / SQL Server</text>
+    <text x="820" y="658" text-anchor="middle" font-size="13" fill="#B9CFEA">database/schema.sql · parameterised queries</text>
+  </g>
+
+  <!-- Tests -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="180" y="608" width="400" height="64" rx="16" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="2"/>
+    <text x="380" y="636" text-anchor="middle" font-size="17" font-weight="700" fill="#0B1F3A">FinanceTracker.Tests (xUnit)</text>
+    <text x="380" y="658" text-anchor="middle" font-size="13" fill="#64748B">domain rules + services via in-memory repos</text>
+  </g>
+</svg>

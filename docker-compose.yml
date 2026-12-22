@@ -1,0 +1,32 @@
+# Local development stack: the API plus PostgreSQL.
+# The API runs with in-memory storage by default; the database service
+# is provided so you can apply database/schema.sql and wire up the SQL
+# repositories (see README, "Using a real database").
+# Set POSTGRES_PASSWORD in your shell or a local .env file — do not
+# commit real credentials.
+
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      FinanceTracker__SeedDemoData: "true"
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: finance_tracker
+      POSTGRES_USER: finance_tracker
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-locally}
+    ports:
+      - "5432:5432"
+    volumes:
+      - finance-tracker-db:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+volumes:
+  finance-tracker-db:
